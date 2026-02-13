@@ -2,6 +2,12 @@ import { Redirect, Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import Home from './pages/Home';
+import PairTerminal from './pages/PairTerminal';
+import Punch from './pages/Punch';
+import VerificationSuccess from './pages/VerificationSuccess';
+import CanteenMenu from './pages/CanteenMenu';
+import Cart from './pages/Cart';
+import OrderConfirmation from './pages/OrderConfirmation';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -39,11 +45,29 @@ const App: React.FC = () => (
   <IonApp>
     <IonReactRouter>
       <IonRouterOutlet>
+        <Route exact path="/pair">
+          <PairTerminal />
+        </Route>
+        <Route exact path="/punch">
+          <Punch />
+        </Route>
+        <Route exact path="/verification-success">
+          <VerificationSuccess />
+        </Route>
+        <Route exact path="/canteen-menu">
+          <CanteenMenu />
+        </Route>
+        <Route exact path="/cart">
+          <Cart />
+        </Route>
+        <Route exact path="/order-confirmation">
+          <OrderConfirmation />
+        </Route>
         <Route exact path="/home">
           <Home />
         </Route>
         <Route exact path="/">
-          <Redirect to="/home" />
+          <Redirect to="/pair" />
         </Route>
       </IonRouterOutlet>
     </IonReactRouter>

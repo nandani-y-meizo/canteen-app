@@ -1,0 +1,350 @@
+/* ================= MAIN CONTAINER ================= */
+
+.canteen-menu-container {
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  min-height: 100%;
+
+  /* ✅ Proper Safe Area Handling */
+  padding-top: calc(env(safe-area-inset-top) + 20px);
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 100px);
+}
+
+
+/* ================= SPECIAL BANNER ================= */
+
+.special-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(246, 173, 85, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.special-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.banner-icon {
+  font-size: 1.3rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.banner-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+
+/* ================= HEADER ================= */
+
+.canteen-header {
+  margin-bottom: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.canteen-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.canteen-logo:hover {
+  transform: scale(1.05);
+}
+
+.canteen-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.canteen-date {
+  font-size: 1rem;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+}
+
+
+/* ================= CATEGORY FILTERS ================= */
+
+.category-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.category-chip {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  --background: #e2e8f0;
+  --color: #4a5568;
+  border-radius: 25px;
+  padding: 8px 16px;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.category-chip.active {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+
+/* ================= MENU GRID ================= */
+
+.menu-grid {
+  padding: 0;
+}
+
+
+/* ================= MENU CARD ================= */
+
+.menu-item-card {
+  margin-bottom: 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  background: white;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.menu-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.menu-item-content {
+  padding: 0;
+}
+
+
+/* ================= IMAGE ================= */
+
+.item-image-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.menu-item-card:hover .item-image {
+  transform: scale(1.05);
+}
+
+
+/* ================= POPULAR TAG ================= */
+
+.popular-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+
+/* ================= DETAILS ================= */
+
+.item-details {
+  padding: 20px;
+}
+
+.item-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.item-description {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.item-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+
+/* ================= ADD BUTTON ================= */
+
+.add-button {
+  --border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-width: 100px;
+  height: 44px;
+  --background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+}
+
+
+/* ================= FLOATING CART ================= */
+
+.floating-cart-button {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  right: 24px;
+  width: 64px;
+  height: 64px;
+  --border-radius: 50%;
+  z-index: 999;
+  font-size: 1.6rem;
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --box-shadow: 0 6px 20px rgba(90, 103, 216, 0.4);
+  animation: cartBounce 2s infinite;
+}
+
+@keyframes cartBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.floating-cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 0.7rem;
+  min-width: 22px;
+  height: 22px;
+}
+
+.cart-icon-large {
+  font-size: 32px;   /* increase more if needed */
+}
+
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .canteen-menu-container {
+    padding-top: calc(env(safe-area-inset-top) + 16px);
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 90px);
+  }
+
+  .canteen-title {
+    font-size: 1.6rem;
+  }
+
+  .item-image-container {
+    height: 160px;
+  }
+
+  .item-details {
+    padding: 12px;
+  }
+
+  .item-name {
+    font-size: 1rem;
+  }
+
+  .item-description {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .canteen-title {
+    font-size: 1.4rem;
+  }
+
+  .item-image-container {
+    height: 140px;
+  }
+
+  .item-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+}
+
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

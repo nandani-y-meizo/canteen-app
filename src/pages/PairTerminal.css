@@ -1,0 +1,219 @@
+.pair-terminal-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.pair-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 24px;
+  margin: 20px;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pair-terminal-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.main-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.description {
+  color: #718096;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.input-item {
+  --background: transparent;
+  --border-color: #1d2229;
+  --border-radius: 8px;
+  --border-width: 1px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 0;
+  margin-bottom: 8px;
+  --color: #000000;
+}
+
+.pair-input {
+  --placeholder-color: #4a5568;
+  --placeholder-opacity: 1;
+  --color: #000000;
+  font-size: 1rem;
+  font-weight: 500;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --background: rgba(255, 255, 255, 0.9);
+  --border-color: #2d3748;
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: #718096;
+  line-height: 1.4;
+  margin: 16px 0;
+}
+
+.pair-button {
+  --background: #5a67d8;
+  --background-hover: #4c51bf;
+  --background-activated: #434190;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px rgba(90, 103, 216, 0.3);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 24px;
+  height: 48px;
+}
+
+.pair-button:disabled {
+  --background: #cbd5e0;
+  --box-shadow: none;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #5a67d8;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 24px;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #4c51bf;
+}
+
+.back-link ion-icon {
+  font-size: 1rem;
+}
+
+/* Custom Toast Styling */
+:root {
+  --ion-custom-toast-background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  --ion-custom-toast-color: #ffffff;
+  --ion-custom-toast-border-radius: 12px;
+  --ion-custom-toast-box-shadow: 0 8px 32px rgba(72, 187, 120, 0.3);
+}
+
+ion-toast.custom-toast {
+  --background: var(--ion-custom-toast-background);
+  --color: var(--ion-custom-toast-color);
+  --border-radius: var(--ion-custom-toast-border-radius);
+  --box-shadow: var(--ion-custom-toast-box-shadow);
+  --min-width: 300px;
+  --max-width: 400px;
+  --height: auto;
+  --margin-top: 20px;
+  --margin-bottom: 20px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: slideDownFromTop 0.3s ease-out;
+}
+
+ion-toast.custom-toast::part(header) {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+ion-toast.custom-toast::part(message) {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+ion-toast.custom-toast::part(icon) {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-right: 12px;
+}
+
+ion-toast.custom-toast::part(button) {
+  color: #ffffff;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 4px 12px;
+  margin-left: 8px;
+  transition: background 0.2s ease;
+}
+
+ion-toast.custom-toast::part(button):hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes slideDownFromTop {
+  0% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .pair-terminal-container {
+    padding: 0;
+  }
+  
+  .pair-card {
+    margin: 16px;
+    padding: 20px;
+    border-radius: 12px;
+  }
+  
+  .main-title {
+    font-size: 1.75rem;
+  }
+  
+  .description {
+    font-size: 0.9rem;
+  }
+
+  ion-toast.custom-toast {
+    --min-width: 280px;
+    --max-width: 320px;
+    --margin-top: 16px;
+  }
+}
