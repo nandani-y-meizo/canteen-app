@@ -1,0 +1,7 @@
+{
+  "name": "canteen-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
