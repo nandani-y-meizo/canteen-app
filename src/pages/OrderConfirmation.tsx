@@ -12,7 +12,7 @@ import {
   IonItem,
   IonLabel
 } from '@ionic/react';
-import { 
+import {
   checkmarkCircleOutline,
   cartOutline,
   receiptOutline,
@@ -31,14 +31,20 @@ interface OrderItem {
 const OrderConfirmation: React.FC = () => {
   const [timeRemaining, setTimeRemaining] = useState(30 * 60); // 30 minutes in seconds
   const history = useHistory();
+  const location = history.location as any;
+  const order = location.state?.order;
 
-  // Sample order data - in real app, this would come from previous cart state
-  const orderNumber = '4593';
-  const orderItems: OrderItem[] = [
-    { name: 'Vada Pav', quantity: 2, price: 60 },
-    { name: 'Coffee', quantity: 1, price: 25 }
-  ];
-  const totalAmount = orderItems.reduce((sum, item) => sum + item.price, 0);
+  // Use actual order data if available, otherwise fallback to samples
+  const orderNumber = order?.order_number || order?.id?.substring(0, 8) || '####';
+  const orderItems: OrderItem[] = order?.items?.map((item: any) => ({
+    name: item.name,
+    quantity: item.quantity,
+    price: item.price
+  })) || [
+      { name: 'Vada Pav', quantity: 2, price: 60 },
+      { name: 'Coffee', quantity: 1, price: 25 }
+    ];
+  const totalAmount = order?.total || orderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -94,7 +100,7 @@ const OrderConfirmation: React.FC = () => {
                 <IonIcon icon={receiptOutline} className="card-icon" />
                 <IonText className="card-title">Order Summary</IonText>
               </div>
-              
+
               <div className="order-items">
                 {orderItems.map((item, index) => (
                   <IonItem key={index} lines="none" className="order-item">
@@ -111,9 +117,9 @@ const OrderConfirmation: React.FC = () => {
 
               {/* Paid Button */}
               <div className="paid-section">
-                <IonButton 
-                  expand="block" 
-                  fill="solid" 
+                <IonButton
+                  expand="block"
+                  fill="solid"
                   color="success"
                   className="paid-button"
                   disabled
@@ -148,8 +154,8 @@ const OrderConfirmation: React.FC = () => {
           </IonCard>
 
           {/* Place New Order Button */}
-          <IonButton 
-            expand="block" 
+          <IonButton
+            expand="block"
             size="large"
             color="success"
             className="place-new-order-button"

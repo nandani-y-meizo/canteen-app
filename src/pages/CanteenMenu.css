@@ -1,3 +1,69 @@
+/* ================= LOADING & ERROR STATES ================= */
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.loading-container ion-spinner {
+  margin-bottom: 16px;
+  --color: #667eea;
+}
+
+.loading-container ion-text {
+  color: #4a5568;
+  font-size: 1rem;
+}
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.error-container ion-text {
+  color: #e53e3e;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-state ion-text {
+  color: #718096;
+  font-size: 1rem;
+}
+
+/* ================= QUANTITY BADGE ================= */
+
+.quantity-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+}
+
+.quantity-badge ion-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
 /* ================= MAIN CONTAINER ================= */
 
 .canteen-menu-container {

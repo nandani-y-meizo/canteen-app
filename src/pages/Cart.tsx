@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   IonContent,
   IonPage,
@@ -14,20 +14,23 @@ import {
   IonBadge,
   IonGrid,
   IonRow,
-  IonCol
+  IonCol,
+  IonSpinner
 } from '@ionic/react';
-import { 
-  cartOutline, 
-  removeOutline, 
+import {
+  cartOutline,
+  removeOutline,
   addOutline,
   arrowBackOutline,
   trashOutline
 } from 'ionicons/icons';
 import { useHistory } from 'react-router';
+import { cartService, CartItem as BackendCartItem } from '../services/cartService';
+import { orderService } from '../services/orderService';
 import './Cart.css';
 
 interface CartItem {
-  id: number;
+  id: string;
   name: string;
   price: number;
   quantity: number;
@@ -35,37 +38,72 @@ interface CartItem {
 }
 
 const Cart: React.FC = () => {
-  const [cartItems, setCartItems] = useState<CartItem[]>([
-    {
-      id: 1,
-      name: 'Vada Pav',
-      price: 30,
-      quantity: 2,
-      image: 'vada-pav'
-    },
-    {
-      id: 2,
-      name: 'Coffee',
-      price: 25,
-      quantity: 1,
-      image: 'coffee'
-    }
-  ]);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const history = useHistory();
+  const userId = 'TEMP_USER_123';
+  const tenantId = 'MEIZO';
 
-  const updateQuantity = (id: number, change: number) => {
-    setCartItems(items => 
-      items.map(item => 
-        item.id === id 
-          ? { ...item, quantity: Math.max(0, item.quantity + change) }
-          : item
-      ).filter(item => item.quantity > 0)
-    );
+  const fetchCart = async () => {
+    try {
+      setLoading(true);
+      const backendCart = await cartService.getCart(userId, tenantId);
+
+      const items: CartItem[] = (backendCart.items || []).map(item => ({
+        id: item.menu_item_id,
+        name: item.name,
+        price: item.price,
+        quantity: item.qty,
+        image: item.name.toLowerCase().replace(/\s+/g, '_')
+      }));
+
+      setCartItems(items);
+      setError(null);
+    } catch (err) {
+      console.error('Error fetching cart:', err);
+      // If it's 404/Empty, it might just mean no cart yet
+      setCartItems([]);
+      // setError('Failed to load cart items');
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const removeItem = (id: number) => {
-    setCartItems(items => items.filter(item => item.id !== id));
+  useEffect(() => {
+    fetchCart();
+  }, []);
+
+  const updateQuantity = async (id: string, change: number) => {
+    const item = cartItems.find(i => i.id === id);
+    if (!item) return;
+
+    const newQty = item.quantity + change;
+    if (newQty <= 0) {
+      await removeItem(id);
+      return;
+    }
+
+    try {
+      await cartService.updateItem(userId, tenantId, id, newQty);
+      setCartItems(items =>
+        items.map(i => i.id === id ? { ...i, quantity: newQty } : i)
+      );
+    } catch (err) {
+      console.error('Error updating quantity:', err);
+      alert('Failed to update quantity');
+    }
+  };
+
+  const removeItem = async (id: string) => {
+    try {
+      await cartService.removeItem(userId, tenantId, id);
+      setCartItems(items => items.filter(item => item.id !== id));
+    } catch (err) {
+      console.error('Error removing item:', err);
+      alert('Failed to remove item');
+    }
   };
 
   const getTotalAmount = () => {
@@ -77,12 +115,50 @@ const Cart: React.FC = () => {
   };
 
   const getImageUrl = (imageName: string) => {
-    return `https://picsum.photos/seed/${imageName}/80/80.jpg`;
+    const imageMap: { [key: string]: string } = {
+      'chai': '/assets/Chai.png',
+      'coffee': '/assets/Coffee.png',
+      'samosa': '/assets/Samosa.png',
+      'vada pav': '/assets/Vada paw.png',
+      'vada_pav': '/assets/Vada paw.png'
+    };
+    const key = imageName.toLowerCase();
+    return imageMap[key] || `https://picsum.photos/seed/${imageName}/80/80.jpg`;
   };
 
-  const handleCheckout = () => {
-    // Navigate to order confirmation page
-    history.push('/order-confirmation');
+  const handleCheckout = async () => {
+    if (cartItems.length === 0) return;
+
+    try {
+      setLoading(true);
+
+      const orderRequest = {
+        canteen_id: 'CANTEEN_001',
+        customer_name: 'John Doe',
+        customer_role: 'Employee',
+        user_id: userId,
+        user_category: 'Employee',
+        items: cartItems.map(item => ({
+          menu_item_id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity
+        }))
+      };
+
+      const response = await orderService.createOrder(orderRequest);
+
+      // Clear cart in backend after successful order
+      await cartService.clearCart(userId, tenantId);
+
+      // Navigate to order confirmation page with order details
+      history.push('/order-confirmation', { order: response.order });
+    } catch (err) {
+      console.error('Error during checkout:', err);
+      alert('Failed to place order. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -92,15 +168,25 @@ const Cart: React.FC = () => {
       </IonButtons>
       <IonContent className="ion-no-padding">
         <div className="cart-container">
-          {cartItems.length === 0 ? (
+          {loading ? (
+            <div className="loading-container">
+              <IonSpinner name="crescent" />
+              <IonText><p>Loading your cart...</p></IonText>
+            </div>
+          ) : error ? (
+            <div className="error-container">
+              <IonText color="danger"><p>{error}</p></IonText>
+              <IonButton fill="clear" onClick={fetchCart}>Retry</IonButton>
+            </div>
+          ) : cartItems.length === 0 ? (
             <div className="empty-cart">
               <IonIcon icon={cartOutline} className="empty-cart-icon" />
               <IonText>
                 <h2>Your cart is empty</h2>
                 <p>Add some delicious items from menu</p>
               </IonText>
-              <IonButton 
-                fill="solid" 
+              <IonButton
+                fill="solid"
                 color="primary"
                 onClick={() => history.push('/canteen-menu')}
               >
@@ -111,8 +197,8 @@ const Cart: React.FC = () => {
             <>
               {/* Back Button */}
               <div className="back-button-container">
-                <IonButton 
-                  fill="clear" 
+                <IonButton
+                  fill="clear"
                   color="medium"
                   className="back-button"
                   onClick={() => history.push('/canteen-menu')}
@@ -132,8 +218,8 @@ const Cart: React.FC = () => {
                           {/* Item Image */}
                           <IonCol size="3">
                             <div className="cart-item-image">
-                              <img 
-                                src={getImageUrl(item.image)} 
+                              <img
+                                src={getImageUrl(item.image)}
                                 alt={item.name}
                                 className="cart-image"
                               />
@@ -203,7 +289,7 @@ const Cart: React.FC = () => {
                   <IonText>
                     <h2 className="summary-title">Order Summary</h2>
                   </IonText>
-                  
+
                   <div className="summary-details">
                     <div className="summary-row">
                       <span>Items ({getTotalItems()})</span>

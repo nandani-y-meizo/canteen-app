@@ -10,10 +10,10 @@ import {
   IonButtons,
   IonBackButton
 } from '@ionic/react';
-import { 
-  fingerPrintOutline, 
-  timeOutline, 
-  phonePortraitOutline, 
+import {
+  fingerPrintOutline,
+  timeOutline,
+  phonePortraitOutline,
   wifiOutline,
   copyOutline,
   arrowBackOutline
@@ -82,8 +82,8 @@ const Punch: React.FC = () => {
                 </IonText>
                 <div className="session-code-row">
                   <IonText className="session-code">{sessionCode}</IonText>
-                  <IonIcon 
-                    icon={copyOutline} 
+                  <IonIcon
+                    icon={copyOutline}
                     className="copy-icon"
                     onClick={handleCopyCode}
                   />
@@ -110,11 +110,11 @@ const Punch: React.FC = () => {
 
               {/* Demo Controls */}
               <div className="demo-controls">
-               
+
                 <div className="demo-buttons">
-                  <IonButton 
-                    expand="block" 
-                    fill="solid" 
+                  <IonButton
+                    expand="block"
+                    fill="solid"
                     color="success"
                     className="demo-button success-button"
                     onClick={handleSimulateSuccess}
@@ -126,8 +126,8 @@ const Punch: React.FC = () => {
 
               {/* Back Button */}
               <div className="back-container">
-                <IonButton 
-                  fill="clear" 
+                <IonButton
+                  fill="clear"
                   color="medium"
                   className="back-button"
                   onClick={() => history.push('/pair')}
